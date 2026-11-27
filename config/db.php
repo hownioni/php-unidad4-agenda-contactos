@@ -31,6 +31,9 @@ $opciones = [
 try {
     $pdo = new PDO($dsn, $cfg['usuario'], $cfg['clave'], $opciones);
 
+    // Usa en MySQL la misma zona horaria que PHP para que las fechas guardadas coincidan.
+    $pdo->exec("SET time_zone = '" . date('P') . "'");
+
     // Crea la tabla la primera vez que se ejecuta el sistema (misma definición que database.sql).
     $pdo->exec(
         'CREATE TABLE IF NOT EXISTS contactos (
